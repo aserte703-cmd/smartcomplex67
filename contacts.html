@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контакты — Smart Complex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+*{box-sizing:border-box;}
+body{background:#0e1510;color:#f5f0e6;font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden;}
+
+.contacts-bg{position:fixed;inset:0;z-index:0;}
+.contacts-bg img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.45) saturate(0.8);}
+.contacts-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,16,10,0.55) 0%,rgba(10,16,10,0.3) 35%,rgba(10,16,10,0.78) 70%,rgba(8,12,8,0.97) 100%);}
+
+.contacts-page{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:100px 24px 60px;}
+
+.logo-row{display:flex;align-items:baseline;gap:8px;margin-bottom:36px;}
+.logo-row a{display:flex;align-items:baseline;gap:8px;text-decoration:none;}
+.logo-b{font-size:21px;font-weight:600;color:#f5f0e6;}
+.logo-s{font-size:9px;letter-spacing:.42em;text-transform:uppercase;color:#c4a870;}
+
+.hero-block{text-align:center;margin-bottom:8px;}
+.badge{display:inline-block;font-size:9px;text-transform:uppercase;letter-spacing:.35em;color:#d4a84a;background:rgba(212,168,74,0.15);border:1px solid rgba(212,168,74,0.3);border-radius:20px;padding:4px 14px;margin-bottom:14px;}
+.eyebrow{font-size:10px;letter-spacing:.5em;text-transform:uppercase;color:#c49a40;margin-bottom:14px;}
+.page-title{font-family:'Montserrat',Arial,sans-serif;font-weight:200;font-size:clamp(30px,6vw,50px);color:#f5f0e6;line-height:1.05;margin-bottom:8px;}
+.page-title span{color:#e8c97a;font-weight:300;}
+.page-sub{font-size:13px;color:rgba(255,255,255,0.65);margin-bottom:0;}
+
+.divider{width:48px;height:1px;background:linear-gradient(to right,transparent,rgba(203,179,137,0.4),transparent);margin:24px auto 28px;}
+
+.cards{display:flex;flex-direction:column;gap:12px;width:100%;max-width:460px;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+.card{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:18px;border:1px solid rgba(255,255,255,0.07);background:rgba(255,255,255,0.04);cursor:pointer;text-decoration:none;color:#f5f0e6;transition:all .22s;position:relative;overflow:hidden;}
+.card::after{content:'';position:absolute;inset:0;opacity:0;transition:opacity .22s;border-radius:18px;}
+.card.ph::after{background:radial-gradient(ellipse at left,rgba(52,199,89,.13),transparent 70%);}
+.card.ig::after{background:radial-gradient(ellipse at left,rgba(225,48,108,.13),transparent 70%);}
+.card.tg::after{background:radial-gradient(ellipse at left,rgba(0,149,219,.13),transparent 70%);}
+.card.mp::after{background:radial-gradient(ellipse at left,rgba(255,80,50,.13),transparent 70%);}
+.card:hover::after{opacity:1;}
+.card:hover{border-color:rgba(203,179,137,0.25);transform:translateY(-2px);}
+.card:active{transform:scale(0.98);}
+
+.ic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;z-index:1;}
+.ic svg{width:23px;height:23px;}
+.ic-ph{background:rgba(52,199,89,.12);border:1px solid rgba(52,199,89,.22);}
+.ic-ig{background:rgba(225,48,108,.12);border:1px solid rgba(225,48,108,.22);}
+.ic-tg{background:rgba(0,149,219,.12);border:1px solid rgba(0,149,219,.22);}
+.ic-mp{background:rgba(255,80,50,.12);border:1px solid rgba(255,80,50,.22);}
+
+.cb{flex:1;min-width:0;position:relative;z-index:1;}
+.cl{font-size:9px;text-transform:uppercase;letter-spacing:.32em;color:rgba(255,255,255,0.55);margin-bottom:4px;}
+.cv{font-size:14px;font-weight:500;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ch{font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px;}
+
+.arr{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;border:1px solid rgba(203,179,137,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color .2s;}
+.arr svg{width:14px;height:14px;}
+.card:hover .arr{border-color:rgba(203,179,137,0.5);}
+
+.back-link{margin-top:36px;font-size:11px;text-transform:uppercase;letter-spacing:.25em;color:rgba(245,240,230,0.25);text-decoration:none;transition:color .2s;}
+.back-link:hover{color:#cbb389;}
+</style>
+</head>
+<body>
+
+<div class="contacts-bg">
+  <img src="images/hero-main.jpg" alt="Smart Complex">
+</div>
+
+<div class="contacts-page">
+
+  <div class="logo-row">
+    <a href="index.html"><span class="logo-b">Smart</span><span class="logo-s">Complex</span></a>
+  </div>
+
+  <div class="hero-block">
+    <div class="badge">Sadi Tech Technologies</div>
+    <div class="eyebrow">Связаться с нами</div>
+    <h1 class="page-title">Мы всегда<br>на <span>связи</span></h1>
+    <p class="page-sub">Нажмите — и сразу попадёте куда нужно</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="cards">
+
+    <a class="card ph" href="tel:+998880430777">
+      <div class="ic ic-ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.11 13 19.79 19.79 0 0 1 1.07 4.37 2 2 0 0 1 3.05 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"/>
+        </svg>
+      </div>
+      <div class="cb">
+        <div class="cl">Позвонить</div>
+        <div class="cv">+998 88 043 07 77</div>
+        <div class="ch">Телефон наберёт сам</div>
+      </div>
+      <div class="arr">
+        <svg viewBox="0 0 14 14" fill="none" stroke="#cbb389" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8M7 3l4 4-4 4"/></svg>
+      </div>
+    </a>
+
+    <div class="row2">
+      <a class="card ig" href="https://www.instagram.com/saditextechnologies" target="_blank" rel="noopener">
+        <div class="ic ic-ig">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e1306c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5"/>
+            <circle cx="12" cy="12" r="4.5"/>
+            <circle cx="17.5" cy="6.5" r="1.2" fill="#e1306c" stroke="none"/>
+          </svg>
+        </div>
+        <div class="cb">
+          <div class="cl">Instagram</div>
+          <div class="cv">@saditextechnologies</div>
+          <div class="ch">Открыть профиль</div>
+        </div>
+      </a>
+
+      <a class="card tg" href="https://t.me/saditexnologies" target="_blank" rel="noopener">
+        <div class="ic ic-tg">
+          <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.5 4.5L2.5 11.5l6 2.5 2 6 3-4 5 4 3-15z" stroke="#0095db" stroke-width="1.6"/>
+          </svg>
+        </div>
+        <div class="cb">
+          <div class="cl">Telegram</div>
+          <div class="cv">@saditexnologies</div>
+          <div class="ch">Открыть канал</div>
+        </div>
+      </a>
+    </div>
+
+    <a class="card mp" href="https://yandex.uz/maps/org/komkastexservis/236875481863/?indoorLevel=1&ll=64.436265%2C39.766800&z=17.4" target="_blank" rel="noopener">
+      <div class="ic ic-mp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ff5032" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          <circle cx="12" cy="9" r="2.5"/>
+        </svg>
+      </div>
+      <div class="cb">
+        <div class="cl">Местоположение</div>
+        <div class="cv">Офис Sadi Tech Technologies</div>
+        <div class="ch">Открыть в Яндекс Картах</div>
+      </div>
+      <div class="arr">
+        <svg viewBox="0 0 14 14" fill="none" stroke="#cbb389" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8M7 3l4 4-4 4"/></svg>
+      </div>
+    </a>
+
+  </div>
+
+  <a href="index.html" class="back-link">← На главную</a>
+
+</div>
+
+</body>
+</html>
